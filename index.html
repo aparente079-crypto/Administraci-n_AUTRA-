@@ -1,0 +1,70 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Autra Formaciones</title>
+    <!-- Google Fonts: Montserrat (principal) y Lato (secundaria) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Encabezado corporativo -->
+    <header>
+        <!-- Logo circular (imagen PNG proporcionada) -->
+        <img src="logo.png" alt="Logo Autra Formaciones" class="logo">
+        <h1>Autra Formaciones</h1>
+    </header>
+
+    <!-- Contenedor principal -->
+    <main>
+        <!-- Panel tipo card para solicitud -->
+        <div class="card">
+            <!-- Campo: Nombre -->
+            <div class="field">
+                <i class="fa-solid fa-user"></i>
+                <span class="field-label">Nombre:</span>
+                <span class="field-value">Juan Pérez</span>
+            </div>
+            <!-- Campo: Fecha -->
+            <div class="field">
+                <i class="fa-solid fa-calendar"></i>
+                <span class="field-label">Fecha:</span>
+                <span class="field-value">01/01/2024</span>
+            </div>
+            <!-- Campo: Utilizaciones -->
+            <div class="field">
+                <i class="fa-solid fa-clock"></i>
+                <span class="field-label">Utilizaciones:</span>
+                <span class="field-value">3</span>
+            </div>
+            <!-- Botones de acción -->
+            <div class="buttons">
+  <button id="rejectBtn" class="btn-reject"><i class="fa-solid fa-times"></i>Rechazar</button>
+  <button id="acceptBtn" class="btn-accept"><i class="fa-solid fa-check"></i>Aceptar</button>
+            </div>
+        </div>
+    </main>
+
+   <!-- Modal de confirmación -->
+<div id="modal" class="modal hidden">
+  <div class="modal-overlay"></div>
+  <div class="modal-box">
+    <div id="modal-loader" class="modal-progress"></div>
+    <div class="modal-content">
+      <p id="modal-text">Procesando solicitud...</p>
+      <button id="modal-ok" class="modal-btn">OK</button>
+    </div>
+  </div>
+</div>
+
+    <!-- Script de funcionalidades -->
+    <script src="app.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

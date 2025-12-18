@@ -1,0 +1,331 @@
+
+/* styles.css */
+
+/* Reset y estilos generales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #F9EEE0; /* color secundario */
+    color: #545454; /* texto principal oscuro */
+}
+header {
+    background-color: #ABC8E9; /* color primario */
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+}
+header .logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 16px;
+}
+header h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+/* Contenedor principal */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+/* Card del panel */
+.card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #ABC8E9;
+    border-radius: 16px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 32px;
+    width: 320px;
+    animation: fadeIn 0.5s ease-out;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* Campos del formulario */
+.field {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 8px 12px;
+    border: 1px solid #ABC8E9;
+    border-radius: 12px;
+    transition: box-shadow 0.3s;
+}
+.field:last-child {
+    margin-bottom: 0;
+}
+.field i {
+    color: #ABC8E9;
+    margin-right: 12px;
+    font-size: 1.2rem;
+}
+.field-label {
+    font-weight: 700;
+    margin-right: 8px;
+    color: #737373;
+}
+.field-value {
+    color: #545454;
+}
+.field:hover {
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Botones de acción */
+.buttons {
+  display: flex;
+  justify-content: center; /* centra los botones en el contenedor */
+  gap: 5px;               /* separación constante entre botones */
+  margin-top: 24px;
+}
+
+/* Estilo base para ambos botones */
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+  flex: 0 0 130px; /* ancho fijo: no crece, no se encoge, exactamente 150px */
+}
+
+button i {
+  margin-right: 8px;
+}
+
+/* Colores y estados: sin width aquí (ya lo controla flex) */
+.btn-accept {
+  background-color: #2ECC71;
+  color: #fff;
+}
+
+.btn-accept:hover {
+  background-color: #27AE60;
+  transform: translateY(-2px);
+}
+
+.btn-reject {
+  background-color: #E74C3C;
+  color: #fff;
+}
+
+.btn-reject:hover {
+  background-color: #C0392B;
+  transform: translateY(-2px);
+}
+
+
+
+/* Animación de aparición del panel */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilos del modal (glassmorphism) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal.hidden {
+    display: none;
+}
+.modal-content {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 12px;
+  padding: 24px;
+  width: 270px;
+  text-align: center;
+  animation: modalIn 0.2s ease-out;
+}
+
+.modal-content p {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes modalIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+#modal-text {
+    margin-bottom: 16px;
+    color: #545454;
+    font-family: 'Lato', sans-serif;
+    font-size: 1.1rem;
+}
+.modal-btn {
+    background-color: #ABC8E9;
+    color: #fff;
+    font-size: 1rem;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.modal-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+/* Overlay modal inmutable */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* + opacidad para oscurecer mejor */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeBackdrop 0.3s ease-out;
+}
+
+.modal.hidden {
+  display: none;
+}
+.modal-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Previene clics */
+  z-index: 0;
+}
+
+/* Contenedor modal */
+.modal-box {
+  background: rgba(255, 255, 255, 0.3); /* mayor opacidad */
+  backdrop-filter: blur(16px); /* blur más fuerte */
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  padding: 28px 24px;
+  width: 320px;
+  animation: fadeScaleIn 0.4s ease-out;
+  z-index: 1010;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Barra de progreso */
+.modal-progress {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #2ECC71, #ABC8E9);
+  animation: progressBar 1.2s ease-out forwards;
+  border-radius: 999px;
+  margin-bottom: 10px; /* antes 18px */
+}
+
+/* Animaciones */
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fadeBackdrop {
+  from {
+    background: rgba(0, 0, 0, 0);
+  }
+  to {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+@keyframes progressBar {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ----------------------------
+   MEDIA QUERY para tablets
+   ---------------------------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  main {
+    padding: 20px;
+    flex-direction: column;
+  }
+
+  .card {
+    width: 90%;
+    padding: 24px;
+  }
+
+  .field {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  header .logo {
+    margin-bottom: 12px;
+  }
+}
